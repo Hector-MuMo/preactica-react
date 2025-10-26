@@ -25,9 +25,23 @@ const Navigation = () => {
           </nav>
 
           <Routes>
-            {routes.map(({ to, path, Component }) => (
-              <Route key={to} path={path} element={<Component />} />
-            ))}
+            {routes.map(({ to, path, Component, subroutes }) => {
+              if (subroutes && subroutes.length > 0) {
+                return (
+                  <Route key={to} path={path} element={<Component />}>
+                    {subroutes.map(({path, Component}, indexx) => {
+                      if(indexx === 0) {
+                        return <Route key={path} index element={<Component />} />
+                      } else {
+                        return <Route key={path} path={path} element={<Component />} />
+                      }
+                    })}
+                  </Route>
+                );
+              } else {
+                return <Route key={to} path={path} element={<Component />} />;
+              }
+            })}
 
             <Route path="/*" element={<Navigate to={routes[0].to} replace />} />
           </Routes>
