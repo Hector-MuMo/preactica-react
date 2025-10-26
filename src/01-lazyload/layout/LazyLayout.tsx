@@ -1,5 +1,4 @@
-import { Navigate, NavLink, Outlet, Route, Routes } from "react-router"
-import { LazyPage1, LazyPage2, LazyPage3 } from "../pages"
+import { NavLink, Outlet} from "react-router"
 
 export const LazyLayout = () => {
   return (
