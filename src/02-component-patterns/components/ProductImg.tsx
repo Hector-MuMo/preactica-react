@@ -1,10 +1,16 @@
-import { useContext } from "react";
+import { CSSProperties, useContext } from "react";
 import { ProductContext } from "./ProductCard";
 
 import noImage from "../assets/no-image.jpg";
 import styles from "../styles/styles.module.css";
 
-export const ProductImg = ({ img = "" }) => {
+export interface ProductImgProps {
+  img?: string;
+  className?: string;
+  style?: CSSProperties;
+}
+
+export const ProductImg = ({ img, className, style }: ProductImgProps) => {
   const { product } = useContext(ProductContext);
   let imgToShow: string;
 
@@ -16,5 +22,12 @@ export const ProductImg = ({ img = "" }) => {
     imgToShow = noImage;
   }
 
-  return <img className={styles.productImg} src={imgToShow} alt="Coffe Mug" />;
+  return (
+    <img
+      className={`${styles.productImg} ${className}`}
+      style={style}
+      src={imgToShow}
+      alt="Coffe Mug"
+    />
+  );
 };
